@@ -735,6 +735,31 @@
         .feature .resource-body strong { font-size: 1.25rem; }
         .resource-pages.single { grid-template-columns: 1fr; }
 
+        /* ---------- Community resources ---------- */
+        .hub-card {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+            align-items: center;
+            gap: clamp(20px, 4vw, 48px);
+            padding: clamp(16px, 2.5vw, 28px);
+            border-radius: 16px;
+            background: var(--card);
+            color: var(--ink);
+            text-decoration: none;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .hub-card:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38); }
+        .hub-card img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #e3e7ec; }
+        .hub-card .hub-tag { display: block; font-size: 0.78rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--green-dark); }
+        .hub-card h3 { margin: 8px 0 10px; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800; line-height: 1.1; color: var(--navy); }
+        .hub-card p { margin: 0 0 14px; font-size: 1.02rem; line-height: 1.6; color: var(--muted); max-width: 52ch; }
+        .hub-card ul { margin: 0 0 20px; padding-left: 1.2em; color: var(--ink); line-height: 1.75; }
+        @media (max-width: 760px) {
+            .hub-card { grid-template-columns: 1fr; }
+            .hub-card .btn { display: block; text-align: center; }
+        }
+
         /* ---------- Mailing list band ---------- */
         .signup-band {
             display: flex;
@@ -1139,16 +1164,21 @@
         <span class="kicker">For teachers &amp; teams</span>
         <h2>Community resources</h2>
         <p class="sub">Free resources made by the RoboCup Junior community to help teachers and teams get started.</p>
-        <nav class="links">
-            <a class="link-btn" href="https://margauxmedwards.github.io/rcj-teacher-hub/" target="_blank" rel="noopener">
-                <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
-                <span class="txt">
-                    <strong>RCJ Teacher Hub</strong>
-                    <span>Lesson plans, worksheets, code guides and challenge walkthroughs for any robot platform</span>
-                </span>
-                <span class="arrow">→</span>
-            </a>
-        </nav>
+        <a class="hub-card" href="https://margauxmedwards.github.io/rcj-teacher-hub/" target="_blank" rel="noopener">
+            <img src="photos/teacher-hub.jpg" width="800" height="1000" loading="lazy"
+                 alt="RoboCupJunior Teacher Hub: Teach RoboCupJunior with any robot. Illustrated tiles for Foundations, Sumo, OnStage, Rescue Line, Rescue Maze and Soccer">
+            <div>
+                <span class="hub-tag">Free teacher resource</span>
+                <h3>RCJ Teacher Hub</h3>
+                <p>Teach RoboCupJunior with the robotics kit your school already has, from LEGO to micro:bit, Arduino and Raspberry Pi.</p>
+                <ul>
+                    <li>Guides for Sumo, OnStage, Rescue Line, Rescue Maze and Soccer</li>
+                    <li>Printable worksheets and ready-to-run workshops</li>
+                    <li>Annotated code examples that work on any platform</li>
+                </ul>
+                <span class="btn green lg">Open the Teacher Hub →</span>
+            </div>
+        </a>
     </section>
 
     <!-- ============ PHOTO GALLERIES ============ -->
