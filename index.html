@@ -749,6 +749,9 @@
             box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
+        .hub-card + .hub-card { margin-top: 18px; }
+        .hub-card.flip { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+        .hub-card.flip img { order: 2; }
         .hub-card:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38); }
         .hub-card img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #e3e7ec; }
         .hub-card .hub-tag { display: block; font-size: 0.78rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--green-dark); }
@@ -756,7 +759,8 @@
         .hub-card p { margin: 0 0 14px; font-size: 1.02rem; line-height: 1.6; color: var(--muted); max-width: 52ch; }
         .hub-card ul { margin: 0 0 20px; padding-left: 1.2em; color: var(--ink); line-height: 1.75; }
         @media (max-width: 760px) {
-            .hub-card { grid-template-columns: 1fr; }
+            .hub-card, .hub-card.flip { grid-template-columns: 1fr; }
+            .hub-card.flip img { order: 0; }
             .hub-card .btn { display: block; text-align: center; }
         }
 
@@ -1177,6 +1181,21 @@
                     <li>Annotated code examples that work on any platform</li>
                 </ul>
                 <span class="btn green lg">Open the Teacher Hub →</span>
+            </div>
+        </a>
+        <a class="hub-card flip" href="https://v9unit.com/#/" target="_blank" rel="noopener">
+            <img src="photos/digitech-hub.jpg" width="800" height="1000" loading="lazy"
+                 alt="DigiTech Robotics Hub: Code robots in Years 3–6. Illustrated tiles for Build, Code, Test, Lesson plans, Slides and Quizzes">
+            <div>
+                <span class="hub-tag">Free classroom resource</span>
+                <h3>DigiTech Robotics Hub</h3>
+                <p>SPIKE Prime robotics lessons for Years 3–6, mapped to Australian Curriculum v9 Digital Technologies. Made at Vale View State School.</p>
+                <ul>
+                    <li>Student zone to build, code and test your robot</li>
+                    <li>Lesson plans, slides, quizzes and notes for Years 3–4 and 5–6</li>
+                    <li>A 4-minute video tour for teachers and school leaders</li>
+                </ul>
+                <span class="btn green lg">Open the DigiTech Robotics Hub →</span>
             </div>
         </a>
     </section>
